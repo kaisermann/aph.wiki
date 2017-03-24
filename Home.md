@@ -163,3 +163,12 @@ aph.plug('log', function() {
     return this
   })
 ```
+
+## aph() Properties
+```js
+// Returns the current context. Defaults to the document.
+aph('div').context
+
+// If an Apheleia instance was created by another Apheleia method, you can access it while in the chain by using 'prev'
+aph('body').find('div').prev // Returns the aph('body')
+```
