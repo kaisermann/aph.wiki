@@ -90,10 +90,10 @@ aph(...).prop({key: value, key: value})
 aph(...).toggleClass(className)
 
 // Adds the specified class(es)
-aph(...).addClass(className1[, className2[, className3[...]]])
+aph(...).addClass(stringOrArrayOfClasses)
 
 // Removes the specified class(es)
-aph(...).removeClass(className1[, className2[, className3[...]]])
+aph(...).removeClass(stringOrArrayOfClasses)
 
 // Checks if at least one element has the specified class.
 // If every = true, checks if all elements have the specified class
