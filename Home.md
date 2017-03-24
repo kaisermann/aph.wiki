@@ -113,8 +113,8 @@ aph(...).delete()
 
 ### Methods and Events
 ```javascript
-// Calls a HTML Node function. Same as node.functionName(arg1, arg2, arg3...)
-aph(...).exec(functionName, ...args)
+// Calls a HTML Node function. Same as node.functionName(argsArray[0], argsArray[1], ...)
+aph(...).exec(functionName, argsArray)
 
 // Makes all elements listen for the specified events (separated by spaces)
 aph(...).on(events, callbackFn)
