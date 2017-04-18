@@ -48,9 +48,8 @@ aph(...).each(function(element, index) { ... })
 aph(...).filter(function(item) { ... })
 
 // Returns a new Apheleia instance with the discovered elements
-// If single = true, returns only the first element.
 // Otherwise, it returns all found elements.
-aph(...).find(selector, single = false)
+aph(...).find(selector)
 
 // Returns all elements. If index is defined, returns only the specified item.
 aph(...).get([index])
