@@ -168,6 +168,6 @@ aph.plug('log', function() {
 // Returns the current context. Defaults to the document.
 aph('div').context
 
-// If an Apheleia instance was created by another Apheleia method, you can access it while in the chain by using 'parent'
-aph('body').find('div').parent // Returns the aph('body')
+// If an Apheleia instance was created by another Apheleia method, you can access it while in the chain by using 'aphParent'
+aph('body').find('div').aphParent // Returns the aph('body')
 ```
