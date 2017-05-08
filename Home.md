@@ -27,6 +27,9 @@ aph('img', document.querySelector('main'))
 // Search for all img elements inside the <main> tag (passing other apheleia instance)
 aph('img', aph('main'))
 
+// Search for all img elements inside the <main> tag (passing a string as context)
+aph('img', 'main')
+
 // Search for all img elements in the document since the context does not exist
 aph('img', document.querySelector('non-existent'))
 
