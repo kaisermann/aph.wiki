@@ -34,12 +34,10 @@ aph('img', 'main')
 aph('img', document.querySelector('non-existent'))
 
 // Wraps a single image Node object with aph
-const singleImg = document.querySelector('img')
-aph(singleImg)
+aph(document.querySelector('img'))
 
 // Wraps all image nodes in a NodeList with aph (can be used with arrays as well)
-const allImgs = document.querySelectorAll('img')
-aph(allImgs)
+aph(document.querySelectorAll('img'))
 ```
 
 ### Manipulating aph()
@@ -103,11 +101,17 @@ aph(...).hasClass(className, every = false)
 ```
 ### Manipulating the DOM
 ```javascript
-// Appends the elements to a specified node
-aph(...).appendTo(HTMLElement)
+// Appends the current aph elements to all passed nodes
+aph(...).appendTo(HTMLElement|aph)
 
-// Prepends the elements to a specified node
-aph(...).prependTo(HTMLElement)
+// Appends the passed elements to all of an aph elements
+aph(...).append(HTMLElement|aph)
+
+// Prepends the current aph elements to all passed nodes
+aph(...).prependTo(HTMLElement|aph)
+
+// Prepends the passed elements to all of an aph elements
+aph(...).append(HTMLElement|aph)
 
 // Deletes all elements from the DOM
 aph(...).delete()
@@ -130,6 +134,10 @@ aph(...).once(events, callbackFn)
 
 ## Chaining
 Almost all methods can be chained for a more fluid code.
+
+#### Example 1:
+Creating an `img` element
+
 ```javascript
 const aImg = aph('<img>')
   .attr({ src: 'https://lorempixel.com/500/500', id: 'test-img' })
@@ -140,4 +148,45 @@ const aImg = aph('<img>')
     console.log('Image loaded! Let\'s put it in the body.')
     aImg.appendTo(document.body))
   })
+```
+
+Result:
+```html
+<img src="https://lorempixel.com/500/500" id="text-img" class="img-responsive is-active">
+```
+
+#### Example 2:
+Creating a basic page structure
+```javascript
+aph(document.body)
+  .prepend(
+    aph('<div>')
+    .addClass('page-content')
+    .append(
+      [
+        document.createElement('header'),
+        document.createElement('aside'),
+        aph('<main>').append(
+          aph('<div>')
+          .addClass('main-content')
+          .content('Hello wooooorld!')
+        ),
+        document.createElement('footer')
+      ]
+    )
+  )
+```
+
+Result:
+```html
+<div class="page-content">
+  <header></header>
+  <aside></aside>
+  <main>
+    <div class="main-content">
+      Hello wooooorld!
+    </div>
+  </main>
+  <footer></footer>
+</div>
 ```
