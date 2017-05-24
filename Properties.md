@@ -1,5 +1,3 @@
-## `aph` instance properties
-
 ```js
 // Returns the current context. Defaults to the document.
 aph('div').context
