@@ -1,4 +1,4 @@
-## Installation
+### Installation
 
 `aph` is available on the NPM and Bower Registry.
 
