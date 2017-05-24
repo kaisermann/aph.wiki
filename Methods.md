@@ -184,7 +184,7 @@ aph(document.body)
         aph('<main>').append(
           aph('<div>')
           .addClass('main-content')
-          .content('Hello wooooorld!')
+          .prop('textContent', 'Hello wooooorld!')
         ),
         aph('<footer>')
       ]
