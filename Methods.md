@@ -1,5 +1,3 @@
-## `aph` instance Methods
-
 ### aph()
 
 ```javascript
