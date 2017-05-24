@@ -1,5 +1,3 @@
-# `aph` Static Methods
-
 ### Executing code only after page has fully loaded
 `aph` also provides a simple way to execute a callback when the page has finished loading.
 
