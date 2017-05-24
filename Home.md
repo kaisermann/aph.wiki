@@ -1,4 +1,4 @@
-## aph() Methods
+## `aph` instance Methods
 
 ### aph()
 
