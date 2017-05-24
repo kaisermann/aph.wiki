@@ -1,4 +1,4 @@
-# `aph` instance properties
+## `aph` instance properties
 
 ```js
 // Returns the current context. Defaults to the document.
