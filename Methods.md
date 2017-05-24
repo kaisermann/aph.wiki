@@ -18,24 +18,16 @@ aph('<img>')
 
 // Search for all img elements
 aph('img')
+aph(document.querySelector('img'))
+aph(document.querySelectorAll('img'))
 
 // Search for all img elements inside the <main> tag
-aph('img', document.querySelector('main'))
-
-// Search for all img elements inside the <main> tag (passing other apheleia instance)
-aph('img', aph('main'))
-
-// Search for all img elements inside the <main> tag (passing a string as context)
 aph('img', 'main')
+aph('img', aph('main'))
+aph('img', document.querySelector('main'))
 
 // Search for all img elements in the document since the context does not exist
 aph('img', document.querySelector('non-existent'))
-
-// Wraps a single image Node object with aph
-aph(document.querySelector('img'))
-
-// Wraps all image nodes in a NodeList with aph (can be used with arrays as well)
-aph(document.querySelectorAll('img'))
 ```
 
 ### Manipulating aph()
@@ -44,11 +36,14 @@ aph(document.querySelectorAll('img'))
 aph(...).each(function(element, index) { ... })
 
 // Returns a new filtered Apheleia instance
-aph(...).filter(function(item) { ... })
+aph(...).filter(function(item, index) { ... })
 
 // Returns a new Apheleia instance with the discovered elements
 // Otherwise, it returns all found elements.
 aph(...).find(selector)
+
+// Returns a new Apheleia instance with a portion of the original collection
+aph(...).slice(begin[, end])
 
 // Returns all elements. If index is defined, returns only the specified item.
 aph(...).get([index])
@@ -56,30 +51,52 @@ aph(...).get([index])
 
 ### Manipulating the element
 
+#### Inner HTML
+```javascript
+// Gets the HTML code of an element
+aph(...).html()
+
+// Rewrites an element HTML code
+aph(...).html('<div class="test-class"></div>')
+aph(...).html(aph('<div>').addClass('test-class'))
+aph(...).html([
+  aph('<div>'), 
+  document.createElement('div')
+])
+```
+
 #### Data and properties
 ```javascript
 // Gets the specified attribute value (first element only)
 aph(...).attr(key)
 
-// Sets the specified attribute (all elements)
+// Sets the specified attributes (all elements)
 aph(...).attr(key, value)
-
-// Sets the specified attribute key/value pairs (all elements)
-aph(...).attr({ key: value, key: value})
+aph(...).attr({ 
+  key: value, 
+  key: value,
+  ...
+})
 
 // Same as .attr(...), but with data-attributes
 aph(...).data(key)
 aph(...).data(key, value)
-aph(...).data({key: value, key: value})
+aph(...).data({
+  key: value, 
+  key: value,
+  ...
+})
 
 // Gets the specified node property (first element only)
 aph(...).prop(key)
 
-// Sets the specified property (all elements)
+// Sets the specified properties (all elements)
 aph(...).prop(key, value)
-
-// Sets the specified properties key/value pairs (all elements)
-aph(...).prop({key: value, key: value})
+aph(...).prop({
+  key: value, 
+  key: value,
+  ...
+})
 ```
 #### Classes
 
@@ -88,10 +105,10 @@ aph(...).prop({key: value, key: value})
 aph(...).toggleClass(className)
 
 // Adds the specified class(es)
-aph(...).addClass(stringOrArrayOfClasses)
+aph(...).addClass(className|arrayOfClassNames)
 
 // Removes the specified class(es)
-aph(...).removeClass(stringOrArrayOfClasses)
+aph(...).removeClass(className|arrayOfClassNames)
 
 // Checks if at least one element has the specified class.
 // If every = true, checks if all elements have the specified class
@@ -100,16 +117,16 @@ aph(...).hasClass(className, every = false)
 ### Manipulating the DOM
 ```javascript
 // Appends the current aph elements to all passed nodes
-aph(...).appendTo(HTMLElement|aph)
+aph(...).appendTo(HTMLElement|aph|Selector)
 
 // Appends the passed elements to all of an aph elements
-aph(...).append(HTMLElement|aph)
+aph(...).append(HTMLElement|aph|Selector)
 
 // Prepends the current aph elements to all passed nodes
-aph(...).prependTo(HTMLElement|aph)
+aph(...).prependTo(HTMLElement|aph|Selector)
 
 // Prepends the passed elements to all of an aph elements
-aph(...).append(HTMLElement|aph)
+aph(...).append(HTMLElement|aph|Selector)
 
 // Deletes all elements from the DOM
 aph(...).delete()
@@ -162,14 +179,14 @@ aph(document.body)
     .addClass('page-content')
     .append(
       [
-        document.createElement('header'),
-        document.createElement('aside'),
+        aph('<header>'),
+        aph('<aside>'),
         aph('<main>').append(
           aph('<div>')
           .addClass('main-content')
           .content('Hello wooooorld!')
         ),
-        document.createElement('footer')
+        aph('<footer>')
       ]
     )
   )
