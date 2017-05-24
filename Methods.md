@@ -1,7 +1,7 @@
 ### aph()
 
 ```javascript
-aph(elementsOrSelector[, context])
+aph(element|aph|selector[, context])
 ```
 
 Initializes a new instance of Apheleia with the specified or created elements.
