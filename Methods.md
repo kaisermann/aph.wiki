@@ -1,14 +1,14 @@
 ### aph()
 
 ```javascript
-aph(element|aph|selector[, context])
+aph(element|aph|selector[, context[, metaObject]])
 ```
 
 Initializes a new instance of Apheleia with the specified or created elements.
 
-If creating an element, a attribute object can be passed (pairs of attribute names and values) to assign them to the recently created element.
-
 If the first argument is a string between `<` and `>`, aph will create the element, otherwise, it will search for it on the passed context (second parameter).
+
+The meta object is an arbitrary data object, useful to pass custom data to the instance.
 
 **Examples:**
 
