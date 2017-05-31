@@ -1,12 +1,3 @@
-### Executing code only after page has fully loaded
-`aph` also provides a simple way to execute a callback when the page has finished loading.
-
-```javascript
-aph.onDOMLoaded(function() {
- console.log('This will only appear after the DOM has finished loading.')
-})
-```
-
 ### Extending
 
 ```javascript
