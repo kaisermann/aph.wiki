@@ -21,7 +21,7 @@ aph.plug('repeat', function (numberOfClones) {
 })
 ```
 
-#### Concatenating aph collections
+#### Concatenate aph collections
 ```js
 aph.plug('concat', function () {
   function iterate (what, doing) {
