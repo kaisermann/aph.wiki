@@ -3,9 +3,9 @@
 aph('li').length
 
 // Returns the current context. Defaults to the document.
-aph('div').meta.context
+aph('div').aph.context
 
 // If an Apheleia instance was created by another Apheleia method, 
-// you can access it while in the chain by using 'meta.parent'
-aph('body').find('div').meta.parent // Returns the aph('body')
+// you can access it while in the chain by using 'aph.owner'
+aph('body').find('div').aph.owner // Returns the aph('body')
 ```
