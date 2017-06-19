@@ -18,7 +18,7 @@ $$.querySelector(selector[, context])
 
 ### Wrapping
 
-Wraps a generic collection. If it's a NodeList, HTMLCollection, Apheleia Collection or any Element collection, a new Apheleia Collection is returned. If anything else, it returns an Apheleia Proxy, which allows you to use the collection type methods as if you're dealing with a single element.
+Wraps a generic collection. If it's a `NodeList`, `HTMLCollection`, `Apheleia Collection` or any `Element collection`, a new `Apheleia Collection` is returned. If anything else, it returns an `Apheleia Proxy`, which allows you to use the collection type methods as if you're dealing with a single element.
 
 ```js
 $$.wrap(genericColellection)
