@@ -1,7 +1,7 @@
-### aph()
+### $$()
 
 ```javascript
-aph(element|aph|selector[, context[, metaObject]])
+$$(element|aph|selector[, context[, metaObject]])
 ```
 
 Initializes a new instance of Apheleia with the specified or created elements.
@@ -14,87 +14,80 @@ The meta object is an arbitrary data object, useful to pass custom data to the i
 
 ```javascript
 // Creates an an empty <img> element
-aph('<img>')
+$$('<img>')
+
+// Creates an <img> element with a src and alt
+$$('<img src="http://placehold.it/500x500" alt="placeholder"/>')
 
 // Search for all img elements
-aph('img')
-aph(document.querySelector('img'))
-aph(document.querySelectorAll('img'))
+$$('img')
+$$(document.querySelector('img'))
+$$(document.querySelectorAll('img'))
 
 // Search for all img elements inside the <main> tag
-aph('img', 'main')
-aph('img', aph('main'))
-aph('img', document.querySelector('main'))
+$$('img', 'main')
+$$('img', $$('main'))
+$$('img', document.querySelector('main'))
 
 // Search for all img elements in the document since the context does not exist
-aph('img', document.querySelector('non-existent'))
+$$('img', document.querySelector('non-existent'))
 ```
 
-### Manipulating aph()
+### Manipulating aph
 ```javascript
 // Iterates through all loaded elements
-aph(...).each(function(element, index) { ... })
+$$(...).forEach(function(element, index) { ... })
 
 // Returns a new filtered Apheleia instance
-aph(...).filter(function(item, index) { ... })
+$$(...).filter(function(item, index) { ... })
 
 // Returns a new Apheleia instance with the discovered elements
 // Otherwise, it returns all found elements.
-aph(...).find(selector)
+$$(...).find(selector)
 
-// Returns a new Apheleia instance with a portion of the original collection
-aph(...).slice(begin[, end])
-
-// Returns all elements. If index is defined, returns only the specified item.
-aph(...).get([index])
+// Returns all elements as an array
+$$(...).asArray([index])
 ```
 
 ### Manipulating the element
 
+`aph` allows you to use Vanilla JS methods as if you're manipulating single elements in a collection context. This way, you can set attributes, remove or add classes, etc, with Vanilla JS syntax.
+
 #### Inner HTML
 ```javascript
-// Gets the HTML code of an element
-aph(...).html()
+// Gets the HTML of all elements
+$$(...).html()
 
 // Rewrites an element HTML code
-aph(...).html('<div class="test-class"></div>')
-aph(...).html(aph('<div>').addClass('test-class'))
-aph(...).html([
-  aph('<div>'), 
-  document.createElement('div')
+$$(...).html('<div class="test-class"></div>')
+$$(...).html($$('<div>').classList.add('test-class'))
+$$(...).html([
+  $$('<div>'), // Passing another node collection (Apheleia, NodeList, HTMLCollection...)
+  document.createElement('div') // Passing raw nodes
 ])
 ```
 
 #### Data and properties
 ```javascript
-// Gets the specified attribute value (first element only)
-aph(...).attr(key)
+// Gets the specified attribute value of all elements
+$$(...).getAttribute(key)
 
-// Sets the specified attributes (all elements)
-aph(...).attr(key, value)
-aph(...).attr({ 
+// Sets the specified attributes of all elements
+$$(...).setAttribute(key, value)
+$$(...).setAttribute({ 
   key: value, 
-  key: value,
+  key2: value2,
   ...
 })
 
-// Same as .attr(...), but with data-attributes
-aph(...).data(key)
-aph(...).data(key, value)
-aph(...).data({
-  key: value, 
-  key: value,
-  ...
-})
+// Gets the specified property of all elements
+$$(...).get(key)
 
-// Gets the specified node property (first element only)
-aph(...).prop(key)
-
-// Sets the specified properties (all elements)
-aph(...).prop(key, value)
-aph(...).prop({
+// Sets the specified properties of all elements
+$$(...).set(key, value)
+$$(...).set({
   key: value, 
-  key: value,
+  key2: value2,
   ...
 })
 ```
@@ -102,49 +95,49 @@ aph(...).prop({
 
 ```javascript
 // Toggles the specified class
-aph(...).toggleClass(className)
+$$(...).classList.toggle(className)
 
 // Adds the specified class(es)
-aph(...).addClass(className|arrayOfClassNames)
+$$(...).classList.add(className, [className2, [className3...]])
 
 // Removes the specified class(es)
-aph(...).removeClass(className|arrayOfClassNames)
+$$(...).classList.remove(className, [className2, [className3...]])
 
-// Checks if at least one element has the specified class.
-// If every = true, checks if all elements have the specified class
-aph(...).hasClass(className, every = false)
+// Return an array of booleans
+$$(...).classList.contains(className)
+
+// If at least one element has the specified class
+$$(...).classList.contains(className).some(res => res) 
+
+// If all elements have the specified class
+$$(...).classList.contains(className).every(res => res) 
 ```
+
 ### Manipulating the DOM
 ```javascript
 // Appends the current aph elements to all passed nodes
-aph(...).appendTo(HTMLElement|aph|Selector)
+$$(...).appendTo(HTMLElement|aph|Selector)
 
 // Appends the passed elements to all of an aph elements
-aph(...).append(HTMLElement|aph|Selector)
+$$(...).append(HTMLElement|aph|Selector)
 
 // Prepends the current aph elements to all passed nodes
-aph(...).prependTo(HTMLElement|aph|Selector)
+$$(...).prependTo(HTMLElement|aph|Selector)
 
 // Prepends the passed elements to all of an aph elements
-aph(...).append(HTMLElement|aph|Selector)
+$$(...).append(HTMLElement|aph|Selector)
 
 // Deletes all elements from the DOM
-aph(...).delete()
+$$(...).detach()
 ```
 
 ### Methods and Events
 ```javascript
-// Calls a HTML Node function. Same as node.functionName(argsArray[0], argsArray[1], ...)
-aph(...).exec(functionName, argsArray)
+// Makes all elements listen for the specified event
+$$(...).addEventListener(events, callbackFn)
 
-// Makes all elements listen for the specified events (separated by spaces)
-aph(...).on(events, callbackFn)
-
-// Makes all elements remove the listener for the specified events (separated by spaces)
-aph(...).off(events, callbackFn)
-
-// Same as .on but fires only once
-aph(...).once(events, callbackFn)
+// Makes all elements remove the listener for the specified event
+$$(...).removeEventListener(events, callbackFn)
 ```
 
 ## Chaining
@@ -154,14 +147,13 @@ Almost all methods can be chained for a more fluid code.
 Creating an `img` element
 
 ```javascript
-const aImg = aph('<img>')
-  .attr({ src: 'https://lorempixel.com/500/500', id: 'test-img' })
-  .addClass('img-responsive')
-  .toggleClass('is-active')
-  .prop('isControlled', false)
-  .on('load', () => {
+const aImg = $$('<img>')
+  .setAttribute({ src: 'https://lorempixel.com/500/500', id: 'test-img' })
+  .classList.add('img-responsive')
+  .set('isControlled', false)
+  .addEventListener('load', () => {
     console.log('Image loaded! Let\'s put it in the body.')
-    aImg.appendTo(document.body))
+    aImg.classList.add('is-active').appendTo('body')
   })
 ```
 
@@ -173,20 +165,20 @@ Result:
 #### Example 2:
 Creating a basic page structure
 ```javascript
-aph(document.body)
+$$(document.body)
   .prepend(
-    aph('<div>')
-    .addClass('page-content')
+    $$('<div>')
+    .classList.add('page-content')
     .append(
       [
-        aph('<header>'),
-        aph('<aside>'),
-        aph('<main>').append(
-          aph('<div>')
-          .addClass('main-content')
-          .prop('textContent', 'Hello wooooorld!')
+        $$('<header>'),
+        $$('<aside>'),
+        $$('<main>').append(
+          $$('<div>')
+          .classList.add('main-content')
+          .set('textContent', 'Hello wooooorld!')
         ),
-        aph('<footer>')
+        $$('<footer>')
       ]
     )
   )
