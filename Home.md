@@ -1,9 +1,3 @@
-# OUTDATED DOCUMENTATION
-
-Project is currently being modified a lot :)
-
----
-
 ### Installation
 
 `aph` is available on the NPM and Bower Registry.
