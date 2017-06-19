@@ -8,9 +8,9 @@ Project is currently being modified a lot :)
 
 `aph` is available on the NPM and Bower Registry.
 
-**With npm**
+**With npm or yarn**
 ```
-npm install --save aph
+npm install aph
 yarn add aph
 ```
 
