@@ -1,21 +1,25 @@
 ### Extending
 
+Extends the `Apheleia` prototype with the passed method. `this` references the Apheleia object.
+
 ```javascript
-// Plugs in new methods to the Apheleia prototype
-aph.plug(key, function(){
+$$.fn['fnName'] = function() {
   ...
 })
 ```
 
-Extends the `Apheleia` prototype with the passed method. `this` references the Apheleia object.
+### Searching elements
 
-**Example - a chainable log function:**
+A smarter query selector method. It returns the raw `NodeList`.
 
-```javascript
-aph.plug('log', function() {
-    this.each((item, index) => {
-      console.log(index, item)
-    })
-    return this
-  })
+```js
+$$.querySelector(selector[, context])
+```
+
+### Wrapping
+
+Wraps a generic collection. If it's a NodeList, HTMLCollection, Apheleia Collection or any Element collection, a new Apheleia Collection is returned. If anything else, it returns an Apheleia Proxy, which allows you to use the collection type methods as if you're dealing with a single element.
+
+```js
+$$.wrap(genericColellection)
 ```
